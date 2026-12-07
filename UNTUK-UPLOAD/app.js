@@ -11,8 +11,7 @@ function tabelBahan(m){
   if(!m.bahan) return '';
   return `<h3 class="sub-judul">Porsi &amp; Gramasi</h3>
     <table class="gizi-compare"><thead><tr><th>Menu</th><th>Porsi Besar</th><th>Porsi Kecil</th></tr></thead>
-    <tbody>${m.bahan.map(r => `<tr><td>${esc(r.n)}</td><td>${tampilAngka(r.b)} g</td><td>${tampilAngka(r.k)} g</td></tr>`).join('')}</tbody></table>
-    <h3 class="sub-judul">Kandungan Gizi</h3>`;
+    <tbody>${m.bahan.map(r => `<tr><td>${esc(r.n)}</td><td>${tampilAngka(r.b)} g</td><td>${tampilAngka(r.k)} g</td></tr>`).join('')}</tbody></table>`;
 }
 
 function card(m){
