@@ -422,6 +422,8 @@ tbody tr:hover{background:#fdfbf7;}
 .bahan-grid .mini-input:not([data-kol=n]){text-align:center;}
 .hapus-bahan{width:28px;height:32px;padding:0;border:0;border-radius:7px;background:none;color:var(--bad);font-size:20px;line-height:1;cursor:pointer;}
 .hapus-bahan:hover{background:#fdecea;}
+.tempel{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
+.field .tempel input{flex:1;width:auto;min-width:0;}
 .bahan-aksi{display:flex;flex-wrap:wrap;gap:8px;}
 /* DOM is in column order (Tab goes down a portion); the grid shows it as 1 header + 5 nutrient rows */
 .gizi-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,auto);grid-template-columns:38% minmax(0,1fr) minmax(0,1fr);font-size:12.5px;}

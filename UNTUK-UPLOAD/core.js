@@ -130,6 +130,12 @@ const normalizeBahan = x => {
     .map(r => ({ n: String(r.n).trim(), b: angka(r.b), k: angka(r.k) }));
   return list.length ? list : undefined;
 };
+// "Nasi 150/100, #Tempe 30/30" -> rows; grams are optional. A comma between two digits is a decimal mark, not a separator
+const bacaTempel = teks => String(teks).split(/[\n;]|(?<!\d),|,(?!\d)/).map(s => {
+  const isi = s.replace(/^\s*(?:[-*•]\s+|\d+[.)]\s+)?#*/, '').trim().replace(/\.$/, '');
+  const m = /^(.*?\D)[\s:=|]+(\d+(?:[.,]\d+)?)\s*(?:g|gr|gram)?(?:\s*\/\s*(\d+(?:[.,]\d+)?)\s*(?:g|gr|gram)?)?$/i.exec(isi);
+  return m ? { n: m[1].replace(/[\s:=|-]+$/, ''), b: m[2], k: m[3] || '' } : { n: isi, b: '', k: '' };
+}).filter(r => r.n);
 const bahanDariNama = nama => String(nama).split(/\s+[-–—]\s+|\s*,\s*/).map(s => s.trim()).filter(Boolean).slice(0, MAKS_BAHAN);
 
 const normalizeList = list => {
