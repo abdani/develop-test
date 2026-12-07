@@ -375,6 +375,13 @@ tbody tr:hover{background:#fdfbf7;}
 .gizi-compare th:first-child,.gizi-compare td:first-child{text-align:left;width:38%;}
 .gizi-compare thead th{background:var(--gold-pale);color:#6b5320;border-radius:6px 6px 0 0;}
 .gizi-compare td{font-weight:500;}
+/* six columns must fit a 320 px phone: units live in the header, equal value columns */
+.gizi-ringkas th,.gizi-ringkas td{padding-left:1px;padding-right:1px;}
+.gizi-ringkas th{font-size:10.5px;text-transform:none;vertical-align:middle;}
+.gizi-ringkas th span{display:block;font-weight:400;}
+.gizi-ringkas td{font-size:12.5px;}
+.gizi-ringkas th:first-child,.gizi-ringkas td:first-child{width:16%;padding-left:6px;}
+.gizi-ringkas td:first-child{font-weight:700;}
 
 .modal-overlay{
   display:none;position:fixed;inset:0;background:rgba(43,35,32,.55);z-index:200;

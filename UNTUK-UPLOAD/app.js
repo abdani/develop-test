@@ -1,21 +1,17 @@
 let menus = [];
 
+const tampilAngka = v => angka(v).toLocaleString('id-ID', { maximumFractionDigits: 2, useGrouping: false });
+// one row per portion; column order follows GIZI_FIELDS, matching the header in index.html
 function barisGizi(m){
-  return GIZI_FIELDS.map(key => {
-    const { label, unit } = GIZI_LABELS[key];
-    return `<tr>
-      <td>${label}</td>
-      <td>${angka(m.gizi.besar[key])} ${unit}</td>
-      <td>${angka(m.gizi.kecil[key])} ${unit}</td>
-    </tr>`;
-  }).join('');
+  return [['Besar', m.gizi.besar], ['Kecil', m.gizi.kecil]]
+    .map(([porsi, g]) => `<tr><td>${porsi}</td>${GIZI_FIELDS.map(key => `<td>${tampilAngka(g[key])}</td>`).join('')}</tr>`).join('');
 }
 
 function tabelBahan(m){
   if(!m.bahan) return '';
   return `<h4 class="sub-judul">Porsi &amp; Gramasi</h4>
     <table class="gizi-compare"><thead><tr><th>Bahan</th><th>Porsi Besar</th><th>Porsi Kecil</th></tr></thead>
-    <tbody>${m.bahan.map(r => `<tr><td>${esc(r.n)}</td><td>${angka(r.b)} g</td><td>${angka(r.k)} g</td></tr>`).join('')}</tbody></table>
+    <tbody>${m.bahan.map(r => `<tr><td>${esc(r.n)}</td><td>${tampilAngka(r.b)} g</td><td>${tampilAngka(r.k)} g</td></tr>`).join('')}</tbody></table>
     <h4 class="sub-judul">Kandungan Gizi</h4>`;
 }
 
@@ -29,10 +25,10 @@ function card(m){
         <h3>${esc(m.nama)}</h3>
         <span class="cap">Porsi Besar</span>
         <div class="gizi-row">
-          <div><strong>${angka(g.kalori)}</strong>kkal</div>
-          <div><strong>${angka(g.protein)}</strong>protein</div>
-          <div><strong>${angka(g.karbohidrat)}</strong>karbo</div>
-          <div><strong>${angka(g.lemak)}</strong>lemak</div>
+          <div><strong>${tampilAngka(g.kalori)}</strong>kkal</div>
+          <div><strong>${tampilAngka(g.protein)}</strong>protein</div>
+          <div><strong>${tampilAngka(g.karbohidrat)}</strong>karbo</div>
+          <div><strong>${tampilAngka(g.lemak)}</strong>lemak</div>
         </div>
         <p class="desc">${esc(m.deskripsi || '')}</p>
         <button class="btn ghost small">Lihat Detail</button>
