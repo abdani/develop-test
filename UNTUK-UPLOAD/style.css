@@ -377,12 +377,14 @@ tbody tr:hover{background:#fdfbf7;}
 .gizi-compare td{font-weight:500;}
 /* six columns must fit a 320 px phone: units live in the header, equal value columns */
 .gizi-ringkas th,.gizi-ringkas td{padding-left:1px;padding-right:1px;}
-.gizi-ringkas th{font-size:12px;text-transform:none;vertical-align:middle;}
-@media(max-width:360px){.gizi-ringkas th{font-size:11px;}}   /* narrowest phones: 12 px would clip "Protein" */
+.gizi-ringkas th{font-size:13px;text-transform:none;vertical-align:middle;}
 .gizi-ringkas th span{display:block;font-weight:400;}
 .gizi-ringkas td{font-size:12.5px;}
 .gizi-ringkas th:first-child,.gizi-ringkas td:first-child{width:16%;padding-left:6px;}
 .gizi-ringkas td:first-child{font-weight:700;}
+.gizi-ringkas td{font-size:13.5px;}
+@media(min-width:561px){.gizi-ringkas th,.gizi-ringkas td{font-size:14px;}}
+@media(max-width:360px){.gizi-ringkas th{font-size:11px;} .gizi-ringkas td{font-size:12.5px;}}   /* narrowest phones: larger type would clip "Protein" */
 
 .modal-overlay{
   display:none;position:fixed;inset:0;background:rgba(43,35,32,.55);z-index:200;
