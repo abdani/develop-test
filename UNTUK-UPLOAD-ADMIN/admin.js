@@ -500,7 +500,7 @@ function cekKonsistensiGizi(){
     .map(x => `Porsi ${x.porsi}: ${x.keluhan}.`);
   tampilTeks('giziWarning', pesan.length ? `Periksa lagi - angkanya tidak cocok. ${pesan.join(' ')} Sering terjadi karena kolom Lemak dan Karbohidrat tertukar.` : '');
 }
-// DOM is column by column like the nutrition grid, so Tab walks down names, then large, then small
+// DOM is column by column like the grid below, so Tab walks down names, then large, then small
 const bacaBahan = () => [...$('bahanRows').querySelectorAll('[data-kol=n]')].map((el, i) => ({
   n: el.value.trim(), b: $('bahanRows').querySelectorAll('[data-kol=b]')[i].value.trim(), k: $('bahanRows').querySelectorAll('[data-kol=k]')[i].value.trim() }));
 function isiBahan(list){
