@@ -156,7 +156,7 @@ function terimaSaya(d){
   cadanganLengkap = d.cadangan || null;
   const h = hariCadangan();
   tampilTeks('cadanganNotice', superAdmin() && (h === null || h > 30)
-    ? `Cadangan lengkap (data + foto) ${h === null ? 'belum pernah dibuat' : `terakhir ${h} hari lalu`}. Jalankan ALAT-PEMULIHAN.bat menu 1 di komputer pengelola, lalu salin folder cadangan ke flashdisk & Drive.` : '');
+    ? `${h === null ? 'Belum ada cadangan' : `Cadangan terakhir ${h} hari lalu`}. Jalankan ALAT-PEMULIHAN menu 1, lalu salin ke Drive.` : '');
 }
 function isiInfoAkun(){
   const hari = hariCadangan();
@@ -534,7 +534,7 @@ function isiDariNama(){
 // adds pasted rows; a name already listed gets the new weights instead of a duplicate row
 function terapkanTempel(teks = $('fTempel').value){
   const masuk = bacaTempel(teks);
-  if(!masuk.length) return;
+  if(!masuk.length) return '';
   const list = bacaBahan().filter(r => r.n || r.b || r.k);
   const angkaTeks = v => v.replace(',', '.');
   masuk.forEach(r => {
@@ -544,7 +544,9 @@ function terapkanTempel(teks = $('fTempel').value){
   });
   isiBahan(list.slice(0, MAKS_BAHAN));
   $('fTempel').value = '';
-  tampilTeks('err-fBahan', list.length > MAKS_BAHAN ? `Maksimal ${MAKS_BAHAN} bahan - ${list.length - MAKS_BAHAN} terakhir tidak dimasukkan.` : '');
+  const lebih = list.length > MAKS_BAHAN ? `Maksimal ${MAKS_BAHAN} bahan - ${list.length - MAKS_BAHAN} terakhir tidak dimasukkan.` : '';
+  tampilTeks('err-fBahan', lebih);
+  return lebih;
 }
 function terapkanTempelGizi(teks = $('fTempelGizi').value){
   if(!teks.trim()) return '';
@@ -679,17 +681,17 @@ async function tutupForm(){
 async function saveForm(){
   const tanggal = $('fTanggal').value;
   const nama = $('fNama').value.trim();
-  terapkanTempel();   // text still in the paste box is not silently lost
+  const lebih = terapkanTempel();   // text still in the paste box is not silently lost
   const errGizi = terapkanTempelGizi() || cekIsianGizi();
   const errTanggal = pesanErrorTanggal();
 
   tampilkanErrorTanggal(errTanggal);
   $('err-fNama').style.display = nama ? 'none' : 'block';
   tampilTeks('err-fGizi', errGizi);
-  const errBahan = cekBahan();
+  const errBahan = cekBahan() || lebih;   // dropped rows stop this save once, so the user sees it
   tampilTeks('err-fBahan', errBahan);
   if(errTanggal || !nama) return;
-  if(errBahan) return $('bahanRows').querySelector('[aria-invalid=true]').focus();
+  if(errBahan) return ($('bahanRows').querySelector('[aria-invalid=true]') || $('fTempel')).focus();
   if(errGizi) return ($('giziRows').querySelector('[aria-invalid=true]') || $('fTempelGizi')).focus();
 
   if(editingId && !menuData.some(x => x.id === editingId)){
