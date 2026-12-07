@@ -370,7 +370,7 @@ tbody tr:hover{background:#fdfbf7;}
 
 .gizi-compare{table-layout:fixed;}
 .gizi-compare th,.gizi-compare td{padding:5px 6px;font-size:13px;line-height:1.3;text-align:center;}
-.gizi-compare th{padding:6px 3px;font-size:11px;letter-spacing:0;}
+.gizi-compare th{padding:6px 3px;font-size:11.5px;letter-spacing:0;text-transform:none;}
 .gizi-compare th:first-child{padding-left:6px;}
 .gizi-compare th:first-child,.gizi-compare td:first-child{text-align:left;width:38%;}
 .gizi-compare thead th{background:var(--gold-pale);color:#6b5320;border-radius:6px 6px 0 0;}
