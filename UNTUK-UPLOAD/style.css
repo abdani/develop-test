@@ -298,12 +298,11 @@ body.super #gandaNotice,#cadanganNotice{width:calc(100% - 16px);max-width:1264px
 .featured-head h2{margin:0;font-size:clamp(18px,4.4vw,24px);color:var(--maroon);}
 .featured-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start;}
 .featured-thumb{border-radius:12px;}
-.featured h3{margin:0;font-size:clamp(17px,3.6vw,21px);line-height:1.3;}
-.nama-baris{position:relative;display:flex;align-items:flex-start;gap:8px;margin:0 0 8px;}
-.nama-baris > :first-child{flex:1;min-width:0;}
-.modal .nama-baris{margin:10px 0 6px;}
+.featured h3{margin:0 0 8px;font-size:clamp(17px,3.6vw,21px);line-height:1.3;}
+.salin-baris{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:10px 0 4px;}
+.salin-baris .sub-judul,.featured .salin-baris h3.sub-judul{margin:0;}
 /* min-width fits "Tersalin", so the label swap never reflows the name */
-.salin{flex:none;min-width:88px;height:32px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+.salin{flex:none;min-width:122px;height:32px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
   border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--maroon);cursor:pointer;
   font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap;
   -webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s;}
@@ -339,7 +338,7 @@ body.super #gandaNotice,#cadanganNotice{width:calc(100% - 16px);max-width:1264px
 .pesan-kosong{text-align:center;padding:34px;}
 .section-title.judul-kontak{margin-top:30px;}
 #detailThumb{margin-bottom:14px;}
-#detailNama{margin:0;line-height:1.3;}
+#detailNama{margin:10px 0 6px;line-height:1.3;}
 #detailDesc{font-size:13.5px;color:var(--muted);margin:0 0 16px;}
 
 .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;}

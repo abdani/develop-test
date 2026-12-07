@@ -9,10 +9,12 @@ function barisGizi(m){
 
 function tabelBahan(m){
   if(!m.bahan) return '';
-  return `<h3 class="sub-judul">Porsi &amp; Gramasi</h3>
-    <table class="gizi-compare"><thead><tr><th>Menu</th><th>Porsi Besar</th><th>Porsi Kecil</th></tr></thead>
-    <tbody>${m.bahan.map(r => `<tr><td>${esc(r.n)}</td><td>${tampilAngka(r.b)} g</td><td>${tampilAngka(r.k)} g</td></tr>`).join('')}</tbody></table>`;
+  return `<table class="gizi-compare"><thead><tr><th>Menu</th><th>Porsi Besar</th><th>Porsi Kecil</th></tr></thead>
+    <tbody>${m.bahan.map(r => `<tr><td>${esc(r.n)}</td><td>${tampilAngka(r.b)} g</td><td>${tampilAngka(r.k)} g</td></tr>`).join('')}</tbody></table>
+    <h3 class="sub-judul">Kandungan Gizi</h3>`;
 }
+// first section title shares its row with the copy button
+const judulPertama = m => m.bahan ? 'Porsi & Gramasi' : 'Kandungan Gizi';
 
 function card(m){
   const g = m.gizi.besar;
@@ -41,6 +43,7 @@ function tampilkanUtama(m, disaring){
   $('featuredThumb').innerHTML = fotoMenu(m, 'fetchpriority="high"');
   $('featuredNama').textContent = m.nama;
   $('featuredDesc').textContent = m.deskripsi || '';
+  $('featuredJudul').textContent = judulPertama(m);
   $('featuredBahan').innerHTML = tabelBahan(m);
   $('featuredGizi').innerHTML = barisGizi(m);
 }
@@ -139,6 +142,7 @@ function showDetail(id){
   $('detailTanggal').textContent = m.tanggal ? formatTanggal(m.tanggal) : 'Tanggal belum diisi';
   $('detailNama').textContent = m.nama;
   $('detailDesc').textContent = m.deskripsi || '';
+  $('detailJudul').textContent = judulPertama(m);
   $('detailBahan').innerHTML = tabelBahan(m);
   $('detailGizi').innerHTML = barisGizi(m);
   fokusSebelum = document.activeElement;
@@ -183,7 +187,7 @@ async function salin(btn){
   btn.classList.toggle('ok', ok);
   btn.classList.toggle('gagal', !ok);
   clearTimeout(btn.timer);
-  btn.timer = setTimeout(() => { btn.classList.remove('ok', 'gagal'); label.textContent = 'Salin'; pesan.textContent = ''; }, 1600);
+  btn.timer = setTimeout(() => { btn.classList.remove('ok', 'gagal'); label.textContent = 'Salin Menu'; pesan.textContent = ''; }, 1600);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-salin]'); if(b) salin(b); });
 

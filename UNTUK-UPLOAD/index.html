@@ -43,14 +43,14 @@
     <div class="featured-grid">
       <div class="featured-thumb" id="featuredThumb"></div>
       <div>
-        <div class="nama-baris">
-          <h3 id="featuredNama"></h3>
-          <button type="button" class="salin" data-salin="featuredNama" aria-label="Salin nama menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="salin-teks" aria-hidden="true">Salin</span></button>
+        <h3 id="featuredNama"></h3>
+        <p class="desc" id="featuredDesc"></p>
+        <div class="salin-baris">
+          <h3 class="sub-judul" id="featuredJudul">Kandungan Gizi</h3>
+          <button type="button" class="salin" data-salin="featuredNama" aria-label="Salin Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="salin-teks" aria-hidden="true">Salin Menu</span></button>
           <span class="salin-pesan" role="status"></span>
         </div>
-        <p class="desc" id="featuredDesc"></p>
         <div id="featuredBahan"></div>
-        <h3 class="sub-judul">Kandungan Gizi</h3>
         <table class="gizi-compare gizi-ringkas">
           <thead><tr><th>Porsi</th><th>Energi<span>(kkal)</span></th><th>Protein<span>(g)</span></th><th>Lemak<span>(g)</span></th><th>Karbo<span>(g)</span></th><th>Serat<span>(g)</span></th></tr></thead>
           <tbody id="featuredGizi"></tbody>
@@ -77,14 +77,14 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailNama" tabindex="-1">
     <div class="featured-thumb" id="detailThumb"></div>
     <span class="date-chip" id="detailTanggal"></span>
-    <div class="nama-baris">
-      <h2 id="detailNama"></h2>
-      <button type="button" class="salin" data-salin="detailNama" aria-label="Salin nama menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="salin-teks" aria-hidden="true">Salin</span></button>
+    <h2 id="detailNama"></h2>
+    <p id="detailDesc"></p>
+    <div class="salin-baris">
+      <h3 class="sub-judul" id="detailJudul">Kandungan Gizi</h3>
+      <button type="button" class="salin" data-salin="detailNama" aria-label="Salin Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="salin-teks" aria-hidden="true">Salin Menu</span></button>
       <span class="salin-pesan" role="status"></span>
     </div>
-    <p id="detailDesc"></p>
     <div id="detailBahan"></div>
-    <h3 class="sub-judul">Kandungan Gizi</h3>
     <table class="gizi-compare gizi-ringkas">
       <thead><tr><th>Porsi</th><th>Energi<span>(kkal)</span></th><th>Protein<span>(g)</span></th><th>Lemak<span>(g)</span></th><th>Karbo<span>(g)</span></th><th>Serat<span>(g)</span></th></tr></thead>
       <tbody id="detailGizi"></tbody>
