@@ -136,6 +136,20 @@ const bacaTempel = teks => String(teks).split(/[\n;]|(?<!\d),|,(?!\d)/).map(s =>
   const m = /^(.*?\D)[\s:=|]+(\d+(?:[.,]\d+)?)\s*(?:g|gr|gram)?(?:\s*\/\s*(\d+(?:[.,]\d+)?)\s*(?:g|gr|gram)?)?$/i.exec(isi);
   return m ? { n: m[1].replace(/[\s:=|-]+$/, ''), b: m[2], k: m[3] || '' } : { n: isi, b: '', k: '' };
 }).filter(r => r.n);
+// "Besar E/P/L/K/S, Kecil E/P/L/K/S" (Serat optional). All or nothing: any doubtful part returns an error string
+function bacaTempelGizi(teks){
+  const salah = 'Format tidak dikenali. Contoh: Besar 595,6/23,46/19,49/85,31/2,73, Kecil 505,1/21,9/19,34/65,32/2,6';
+  const [awal, ...bagian] = String(teks).replace(/(\d)\s*(?:kkal|gram|gr|g)\b/gi, '$1').split(/(besar|kecil)/i);
+  if(awal.replace(/porsi|[\s:#*-]/gi, '') || !bagian.length) return salah;
+  const hasil = {};
+  for(let i = 0; i < bagian.length; i += 2){
+    const porsi = bagian[i].toLowerCase();
+    const nilai = bagian[i + 1].replace(/porsi\s*$/i, '').replace(/^[\s:=]+|[\s,;.|]+$/g, '').split('/').map(bacaGizi);
+    if(hasil[porsi] || nilai.length < 4 || nilai.length > 5 || !nilai.every(v => v === 0 || v > 0)) return salah;
+    hasil[porsi] = Object.fromEntries(['kalori','protein','lemak','karbohidrat','serat'].map((k, x) => [k, nilai[x] ?? '']));
+  }
+  return hasil;
+}
 const bahanDariNama = nama => String(nama).split(/\s+[-–—]\s+|\s*,\s*/).map(s => s.trim()).filter(Boolean).slice(0, MAKS_BAHAN);
 
 const normalizeList = list => {

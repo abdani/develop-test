@@ -546,6 +546,21 @@ function terapkanTempel(teks = $('fTempel').value){
   $('fTempel').value = '';
   tampilTeks('err-fBahan', list.length > MAKS_BAHAN ? `Maksimal ${MAKS_BAHAN} bahan - ${list.length - MAKS_BAHAN} terakhir tidak dimasukkan.` : '');
 }
+function terapkanTempelGizi(teks = $('fTempelGizi').value){
+  if(!teks.trim()) return '';
+  const hasil = bacaTempelGizi(teks);
+  if(typeof hasil === 'string'){
+    $('fTempelGizi').value = teks;
+    tampilTeks('err-fGizi', hasil);
+    return hasil;
+  }
+  if(hasil.besar) fillGizi('Besar', hasil.besar);
+  if(hasil.kecil) fillGizi('Kecil', hasil.kecil);
+  $('fTempelGizi').value = '';
+  tampilTeks('err-fGizi', '');
+  cekKonsistensiGizi();
+  return '';
+}
 // rows left completely empty are ignored; a started row needs a name and both weights
 function cekBahan(){
   const salah = [];
@@ -640,6 +655,7 @@ function openModal(id){
   fillGizi('Kecil', m.gizi.kecil);
   isiBahan(m.bahan || []);
   $('fTempel').value = '';
+  $('fTempelGizi').value = '';
   $('fDeskripsi').value = m.deskripsi || '';
   $('fGambar').value = '';
   fotoBaru = null;
@@ -664,7 +680,7 @@ async function saveForm(){
   const tanggal = $('fTanggal').value;
   const nama = $('fNama').value.trim();
   terapkanTempel();   // text still in the paste box is not silently lost
-  const errGizi = cekIsianGizi();
+  const errGizi = terapkanTempelGizi() || cekIsianGizi();
   const errTanggal = pesanErrorTanggal();
 
   tampilkanErrorTanggal(errTanggal);
@@ -674,7 +690,7 @@ async function saveForm(){
   tampilTeks('err-fBahan', errBahan);
   if(errTanggal || !nama) return;
   if(errBahan) return $('bahanRows').querySelector('[aria-invalid=true]').focus();
-  if(errGizi) return $('giziRows').querySelector('[aria-invalid=true]').focus();
+  if(errGizi) return ($('giziRows').querySelector('[aria-invalid=true]') || $('fTempelGizi')).focus();
 
   if(editingId && !menuData.some(x => x.id === editingId)){
     if(!await tanya({ jenis: 'bahaya', judul: 'Menu ini sudah dihapus',
@@ -996,7 +1012,7 @@ const KLIK = {
   muat: muatDariServer, cadangkan: exportData, pulihkan: () => $('importFile').click(), tambah: () => openModal(),
   panel: bukaPanel, logout, batalPilih, hapusTerpilih: () => hapusMenu([...dipilih]), lagi: () => { jumlahTampil += PER_HALAMAN; render(); },
   sosTambah: tambahSosmed, hariIni: setHariIni, batal: tutupForm, simpan: saveForm, tutupPanel, hapusFoto,
-  tempel: () => terapkanTempel(), bahanTambah: tambahBahan, bahanHapus: i => hapusBahan(Number(i)), bahanDariNama: isiDariNama,
+  tempel: () => terapkanTempel(), tempelGizi: () => terapkanTempelGizi(), bahanTambah: tambahBahan, bahanHapus: i => hapusBahan(Number(i)), bahanDariNama: isiDariNama,
   tanpaFoto: () => { hanyaTanpaFoto = !hanyaTanpaFoto; jumlahTampil = PER_HALAMAN; render(); },
   dlgTidak: () => $('dlg').close(), dlgYa: () => $('dlg').close('ya'),
   edit: id => openModal(Number(id)), hapus: id => hapusMenu([Number(id)]), sosHapus: i => hapusSosmed(Number(i))
@@ -1018,6 +1034,11 @@ $('fTempel').addEventListener('paste', e => {   // read the clipboard itself: a 
 });
 $('fTempel').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); terapkanTempel(); } });
 $('fTempel').addEventListener('input', () => { if(/,\s$/.test($('fTempel').value)) terapkanTempel(); });   // typing: comma + space makes the row
+$('fTempelGizi').addEventListener('paste', e => {
+  e.preventDefault();
+  terapkanTempelGizi($('fTempelGizi').value + e.clipboardData.getData('text'));
+});
+$('fTempelGizi').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); terapkanTempelGizi(); } });
 $('bahanRows').addEventListener('input', e => {
   const el = e.target;
   if(el.dataset.kol !== 'n' && /[^\d.,]/.test(el.value)) el.value = el.value.replace(/[^\d.,]/g, '');
