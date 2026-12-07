@@ -164,6 +164,15 @@
       <div class="error-msg" id="err-fNama">Nama menu wajib diisi</div>
     </div>
     <div class="field">
+      <span class="label-field">Porsi &amp; Gramasi</span>
+      <div class="bahan-grid" id="bahanRows" role="group" aria-label="Porsi dan gramasi per bahan" hidden></div>
+      <div class="bahan-aksi">
+        <button type="button" class="btn ghost small" data-klik="bahanTambah">+ Bahan</button>
+        <button type="button" class="btn ghost small" data-klik="bahanDariNama">Isi dari nama menu</button>
+      </div>
+      <div class="error-msg" id="err-fBahan"></div>
+    </div>
+    <div class="field">
       <label class="req" for="fBesarKalori">Nilai Gizi per Porsi</label>
       <div class="gizi-grid" id="giziRows" role="group" aria-label="Nilai gizi per porsi"></div>
       <p class="gizi-petunjuk" id="giziHitung" hidden></p>

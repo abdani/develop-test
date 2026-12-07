@@ -500,6 +500,50 @@ function cekKonsistensiGizi(){
     .map(x => `Porsi ${x.porsi}: ${x.keluhan}.`);
   tampilTeks('giziWarning', pesan.length ? `Periksa lagi - angkanya tidak cocok. ${pesan.join(' ')} Sering terjadi karena kolom Lemak dan Karbohidrat tertukar.` : '');
 }
+// DOM is column by column like the nutrition grid, so Tab walks down names, then large, then small
+const bacaBahan = () => [...$('bahanRows').querySelectorAll('[data-kol=n]')].map((el, i) => ({
+  n: el.value.trim(), b: $('bahanRows').querySelectorAll('[data-kol=b]')[i].value.trim(), k: $('bahanRows').querySelectorAll('[data-kol=k]')[i].value.trim() }));
+function isiBahan(list){
+  const grid = $('bahanRows');
+  const input = (kol, label, extra) => (r, i) => `<input type="text" autocomplete="off" class="mini-input" data-kol="${kol}" ${extra} value="${esc(r[kol] || '')}" aria-label="${label} bahan ${i + 1}">`;
+  grid.innerHTML = [['Bahan', input('n', 'Nama', 'maxlength="60"')], ['Besar (g)', input('b', 'Gram porsi besar', 'inputmode="decimal"')], ['Kecil (g)', input('k', 'Gram porsi kecil', 'inputmode="decimal"')],
+    ['', (r, i) => `<button type="button" class="hapus-bahan" data-klik="bahanHapus" data-arg="${i}" aria-label="Hapus bahan ${i + 1}">&times;</button>`]]
+    .flatMap(([judul, isi]) => [`<div class="kepala">${judul}</div>`, ...list.map((r, i) => `<div${i % 2 ? ' class="genap"' : ''}>${isi(r, i)}</div>`)]).join('');
+  grid.style.gridTemplateRows = `repeat(${list.length + 1}, auto)`;
+  grid.hidden = !list.length;
+}
+function tambahBahan(){
+  const list = bacaBahan();
+  if(list.length >= MAKS_BAHAN) return;
+  isiBahan([...list, {}]);
+  $('bahanRows').querySelectorAll('[data-kol=n]')[list.length].focus();
+}
+function hapusBahan(i){
+  isiBahan(bacaBahan().filter((_, x) => x !== i));
+  tampilTeks('err-fBahan', '');
+}
+function isiDariNama(){
+  const lama = bacaBahan(), nama = bahanDariNama($('fNama').value);
+  if(!nama.length) return tampilTeks('err-fBahan', 'Isi Nama Menu dulu, pisahkan bahan dengan " - " atau koma.');
+  const baru = nama.map(n => lama.find(r => r.n.toLowerCase() === n.toLowerCase()) || { n });
+  const tambahan = lama.filter(r => (r.b || r.k) && !baru.includes(r));   // typed grams are never thrown away
+  isiBahan([...baru, ...tambahan].slice(0, MAKS_BAHAN));
+  tampilTeks('err-fBahan', '');
+  $('bahanRows').querySelector('[data-kol=b]').focus();
+}
+// rows left completely empty are ignored; a started row needs a name and both weights
+function cekBahan(){
+  const salah = [];
+  bacaBahan().forEach((r, i) => {
+    const pakai = r.n || r.b || r.k;
+    for(const kol of ['n', 'b', 'k']){
+      const ok = !pakai || (kol === 'n' ? !!r.n : bacaGizi(r[kol]) > 0);
+      $('bahanRows').querySelectorAll(`[data-kol=${kol}]`)[i].setAttribute('aria-invalid', !ok);
+      if(!ok) salah.push(kol === 'n' ? `nama bahan ${i + 1}` : `${r.n || 'bahan ' + (i + 1)} (${kol === 'b' ? 'besar' : 'kecil'})`);
+    }
+  });
+  return salah.length ? `Lengkapi atau hapus barisnya: ${salah.join(', ')}.` : '';
+}
 function pesanErrorTanggal(){
   const t = $('fTanggal').value;
   if(!t) return 'Tanggal menu wajib diisi';
@@ -579,6 +623,7 @@ function openModal(id){
   $('fNama').value = m.nama;
   fillGizi('Besar', m.gizi.besar);
   fillGizi('Kecil', m.gizi.kecil);
+  isiBahan(m.bahan || []);
   $('fDeskripsi').value = m.deskripsi || '';
   $('fGambar').value = '';
   fotoBaru = null;
@@ -608,7 +653,10 @@ async function saveForm(){
   tampilkanErrorTanggal(errTanggal);
   $('err-fNama').style.display = nama ? 'none' : 'block';
   tampilTeks('err-fGizi', errGizi);
+  const errBahan = cekBahan();
+  tampilTeks('err-fBahan', errBahan);
   if(errTanggal || !nama) return;
+  if(errBahan) return $('bahanRows').querySelector('[aria-invalid=true]').focus();
   if(errGizi) return $('giziRows').querySelector('[aria-invalid=true]').focus();
 
   if(editingId && !menuData.some(x => x.id === editingId)){
@@ -636,7 +684,8 @@ async function saveForm(){
     const record = {
       tanggal, nama, gambar,
       deskripsi: $('fDeskripsi').value.trim(),
-      gizi: { besar: readGizi('Besar'), kecil: readGizi('Kecil') }
+      gizi: { besar: readGizi('Besar'), kecil: readGizi('Kecil') },
+      bahan: normalizeBahan(bacaBahan().map(r => ({ n: r.n, b: bacaGizi(r.b), k: bacaGizi(r.k) })))
     };
     const id = editingId || Date.now();
     const ok = await simpan(() => {
@@ -930,6 +979,7 @@ const KLIK = {
   muat: muatDariServer, cadangkan: exportData, pulihkan: () => $('importFile').click(), tambah: () => openModal(),
   panel: bukaPanel, logout, batalPilih, hapusTerpilih: () => hapusMenu([...dipilih]), lagi: () => { jumlahTampil += PER_HALAMAN; render(); },
   sosTambah: tambahSosmed, hariIni: setHariIni, batal: tutupForm, simpan: saveForm, tutupPanel, hapusFoto,
+  bahanTambah: tambahBahan, bahanHapus: i => hapusBahan(Number(i)), bahanDariNama: isiDariNama,
   tanpaFoto: () => { hanyaTanpaFoto = !hanyaTanpaFoto; jumlahTampil = PER_HALAMAN; render(); },
   dlgTidak: () => $('dlg').close(), dlgYa: () => $('dlg').close('ya'),
   edit: id => openModal(Number(id)), hapus: id => hapusMenu([Number(id)]), sosHapus: i => hapusSosmed(Number(i))
@@ -943,6 +993,14 @@ document.addEventListener('click', e => {
   if(b) KLIK[b.dataset.klik](b.dataset.arg, b);
 });
 document.addEventListener('change', e => { const f = UBAH[e.target.dataset.ubah]; if(f) f(e.target); });
+$('bahanRows').addEventListener('input', e => {
+  const el = e.target;
+  if(el.dataset.kol !== 'n' && /[^\d.,]/.test(el.value)) el.value = el.value.replace(/[^\d.,]/g, '');
+});
+$('bahanRows').addEventListener('change', e => {
+  const v = bacaGizi(e.target.value);
+  if(e.target.dataset.kol !== 'n' && v !== '' && !Number.isNaN(v)) e.target.value = v;
+});
 $('giziRows').addEventListener('input', e => {
   // works on Android too (keydown/beforeinput don't); separators stay, so a pasted "1.234,5" is reported instead of silently becoming another number
   const el = e.target, buang = s => s.replace(/[^\d.,]/g, '');

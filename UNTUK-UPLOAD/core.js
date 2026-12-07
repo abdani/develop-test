@@ -123,6 +123,15 @@ document.addEventListener('error', e => { if(e.target.matches && e.target.matche
 
 const untukPublikasi =list => list.map(({ gambarData, ...sisa }) => sisa);
 
+const MAKS_BAHAN = 12;
+// {n: name, b: grams large, k: grams small}; optional per menu, so absent (not []) when empty
+const normalizeBahan = x => {
+  const list = (Array.isArray(x) ? x : []).filter(r => r && String(r.n || '').trim()).slice(0, MAKS_BAHAN)
+    .map(r => ({ n: String(r.n).trim(), b: angka(r.b), k: angka(r.k) }));
+  return list.length ? list : undefined;
+};
+const bahanDariNama = nama => String(nama).split(/\s+[-–—]\s+|\s*,\s*/).map(s => s.trim()).filter(Boolean).slice(0, MAKS_BAHAN);
+
 const normalizeList = list => {
   const dipakai = new Set();
   let idBaru = Date.now();
@@ -142,7 +151,8 @@ const normalizeList = list => {
       tanggal: /^\d{4}-\d{2}-\d{2}$/.test(m.tanggal) ? m.tanggal : '',
       gambar: lama ? '' : g,
       gambarData: m.gambarData || (lama ? g : ''),
-      gizi: normalizeGizi(m.gizi)
+      gizi: normalizeGizi(m.gizi),
+      bahan: normalizeBahan(m.bahan)
     };
   });
 };

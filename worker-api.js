@@ -268,6 +268,7 @@ async function paksaKeluar(env, orang, sid){
 }
 
 const GIZI = [['kalori', 'Energi'], ['protein', 'Protein'], ['lemak', 'Lemak'], ['karbohidrat', 'Karbohidrat'], ['serat', 'Serat']];
+const samaBahan = (a, b) => JSON.stringify(a.bahan || []) === JSON.stringify(b.bahan || []);
 const rincianMenu = (a, b) => [
   a.nama !== b.nama && `nama: ${potong(a.nama, 30)} → ${potong(b.nama, 30)}`,
   a.tanggal !== b.tanggal && `tanggal: ${a.tanggal || '-'} → ${b.tanggal || '-'}`,
@@ -276,9 +277,10 @@ const rincianMenu = (a, b) => [
     return u !== v && `${n} ${porsi}: ${u ?? '-'} → ${v ?? '-'}`;
   })),
   (a.gambar || '') !== (b.gambar || '') && (!b.gambar ? 'foto dihapus' : a.gambar ? 'foto diganti' : 'foto ditambah'),
-  (a.deskripsi || '') !== (b.deskripsi || '') && 'deskripsi diubah'
+  (a.deskripsi || '') !== (b.deskripsi || '') && 'deskripsi diubah',
+  !samaBahan(a, b) && 'gramasi diubah'
 ].filter(Boolean);
-const samaMenu = (a, b) => a.nama === b.nama && a.tanggal === b.tanggal && a.gambar === b.gambar && a.deskripsi === b.deskripsi
+const samaMenu = (a, b) => a.nama === b.nama && a.tanggal === b.tanggal && a.gambar === b.gambar && a.deskripsi === b.deskripsi && samaBahan(a, b)
   && GIZI.every(([k]) => a.gizi?.besar?.[k] === b.gizi?.besar?.[k] && a.gizi?.kecil?.[k] === b.gizi?.kecil?.[k]);
 const menuRingkas = m =>({ tg: m.tanggal || '', nm: potong(m.nama, 50) });
 const kontakRingkas = s => ({ nm: potong(s.judul || s.platform, 40) });

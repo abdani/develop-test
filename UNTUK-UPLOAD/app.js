@@ -11,6 +11,14 @@ function barisGizi(m){
   }).join('');
 }
 
+function tabelBahan(m){
+  if(!m.bahan) return '';
+  return `<h4 class="sub-judul">Porsi &amp; Gramasi</h4>
+    <table class="gizi-compare"><thead><tr><th>Bahan</th><th>Porsi Besar</th><th>Porsi Kecil</th></tr></thead>
+    <tbody>${m.bahan.map(r => `<tr><td>${esc(r.n)}</td><td>${angka(r.b)} g</td><td>${angka(r.k)} g</td></tr>`).join('')}</tbody></table>
+    <h4 class="sub-judul">Kandungan Gizi</h4>`;
+}
+
 function card(m){
   const g = m.gizi.besar;
   return `
@@ -38,6 +46,7 @@ function tampilkanUtama(m, disaring){
   $('featuredThumb').innerHTML = fotoMenu(m, 'fetchpriority="high"');
   $('featuredNama').textContent = m.nama;
   $('featuredDesc').textContent = m.deskripsi || '';
+  $('featuredBahan').innerHTML = tabelBahan(m);
   $('featuredGizi').innerHTML = barisGizi(m);
 }
 
@@ -135,6 +144,7 @@ function showDetail(id){
   $('detailTanggal').textContent = m.tanggal ? formatTanggal(m.tanggal) : 'Tanggal belum diisi';
   $('detailNama').textContent = m.nama;
   $('detailDesc').textContent = m.deskripsi || '';
+  $('detailBahan').innerHTML = tabelBahan(m);
   $('detailGizi').innerHTML = barisGizi(m);
   fokusSebelum = document.activeElement;
   $('modalDetail').classList.add('open');
